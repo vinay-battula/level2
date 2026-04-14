@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cognifyz - Responsive Website</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+    
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #667eea;
+        --secondary-color: #764ba2;
+        --accent-color: #f093fb;
+        --text-dark: #2c3e50;
+        --text-light: #7f8c8d;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+      }
+
+      /* ===== Navigation Bar ===== */
+      .navbar {
+        background: linear-gradient(
+          90deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 100%
+        );
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 0 !important;
+      }
+
+      .navbar-brand {
+        align-items: center;
+        display: flex;
+      }
+
+      .navbar-brand .navbar-item {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white !important;
+      }
+
+      .navbar-brand .navbar-item:hover {
+        background-color: transparent;
+        color: var(--accent-color) !important;
+        transition: all 0.3s ease;
+      }
+
+      .navbar-menu {
+        background: linear-gradient(
+          90deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 100%
+        );
+      }
+
+      .navbar-item {
+        color: white !important;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .navbar-item::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background: var(--accent-color);
+        transition: width 0.3s ease;
+      }
+
+      .navbar-item:hover {
+        color: var(--accent-color) !important;
+      }
+
+      .navbar-item:hover::after {
+        width: 100%;
+      }
+
+      .navbar-burger {
+        color: white;
+      }
+
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 100%
+        );
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        min-height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        animation: slideInDown 0.8s ease;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+        opacity: 0.95;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn-hero {
+        padding: 12px 40px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .btn-primary-custom {
+        background: white;
+        color: var(--primary-color);
+      }
+
+      .btn-primary-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-secondary-custom {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+
+      .btn-secondary-custom:hover {
+        background: white;
+        color: var(--primary-color);
+      }
+
+
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 50px;
+        text-align: center;
+        position: relative;
+        padding-bottom: 20px;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border-radius: 2px;
+      }
+
+      .cards-section {
+        padding: 80px 20px;
+        background: white;
+        margin: 40px 0;
+      }
+
+     
+      .card-item {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        height: 100%;
+        animation: fadeInUp 0.6s ease forwards;
+      }
+
+      .card-item:hover {
+        transform: translateY(-15px) scale(1.03);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+      }
+
+      .card-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        height: 250px;
+      }
+
+      .card-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .card-item:hover .card-image-wrapper img {
+        transform: scale(1.15);
+      }
+
+      .card-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        z-index: 10;
+      }
+
+      .card-content {
+        padding: 30px;
+      }
+
+      .card-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 15px;
+        transition: color 0.3s ease;
+      }
+
+      .card-item:hover .card-title {
+        color: var(--primary-color);
+      }
+
+      .card-description {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        min-height: 60px;
+      }
+
+      .card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px solid #e8e8e8;
+        margin-top: 15px;
+      }
+
+      .card-rating {
+        color: #ffc107;
+        font-size: 0.9rem;
+      }
+
+      .card-link {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .card-link:hover {
+        color: var(--secondary-color);
+        transform: translateX(5px);
+      }
+
+      .features-section {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 80px 20px;
+      }
+
+      .feature-box {
+        text-align: center;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.6s ease forwards;
+      }
+
+      .feature-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(102, 126, 234, 0.15);
+      }
+
+      .feature-icon {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+        transition: transform 0.3s ease;
+      }
+
+      .feature-box:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .feature-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+      }
+
+      .feature-text {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      
+      footer {
+        background: var(--text-dark);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      footer p {
+        margin-bottom: 10px;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-color);
+      }
+
+      @keyframes slideInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card-item:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .card-item:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .card-item:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .card-item:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .card-item:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .card-item:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+
+      .feature-box:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .feature-box:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .feature-box:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .feature-box:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+   
+      @media screen and (max-width: 1023px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .card-content {
+          padding: 20px;
+        }
+
+        .hero-buttons {
+          gap: 10px;
+        }
+
+        .btn-hero {
+          padding: 10px 30px;
+          font-size: 0.95rem;
+        }
+      }
+
+      
+      @media screen and (max-width: 767px) {
+        .hero {
+          padding: 50px 15px;
+          min-height: 400px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+          margin-bottom: 15px;
+        }
+
+        .hero p {
+          font-size: 1rem;
+          margin-bottom: 20px;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .btn-hero {
+          width: 100%;
+          padding: 12px 20px;
+          font-size: 0.95rem;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+          margin-bottom: 30px;
+        }
+
+        .cards-section {
+          padding: 40px 15px;
+          margin: 20px 0;
+        }
+
+        .card-item {
+          margin-bottom: 20px;
+        }
+
+        .card-image-wrapper {
+          height: 200px;
+        }
+
+        .card-content {
+          padding: 20px;
+        }
+
+        .card-title {
+          font-size: 1.2rem;
+        }
+
+        .card-description {
+          font-size: 0.9rem;
+        }
+
+        .features-section {
+          padding: 40px 15px;
+        }
+
+        .feature-box {
+          margin-bottom: 20px;
+        }
+
+        .feature-icon {
+          font-size: 2.5rem;
+        }
+
+        .feature-title {
+          font-size: 1.1rem;
+        }
+
+        .feature-text {
+          font-size: 0.9rem;
+        }
+      }
+
+    
+      @media screen and (max-width: 479px) {
+        .hero {
+          padding: 40px 10px;
+          min-height: 350px;
+        }
+
+        .hero h1 {
+          font-size: 1.5rem;
+          margin-bottom: 10px;
+        }
+
+        .hero p {
+          font-size: 0.95rem;
+          margin-bottom: 15px;
+        }
+
+        .btn-hero {
+          font-size: 0.9rem;
+          padding: 10px 15px;
+        }
+
+        .section-title {
+          font-size: 1.5rem;
+          margin-bottom: 20px;
+        }
+
+        .cards-section {
+          padding: 30px 10px;
+        }
+
+        .card-content {
+          padding: 15px;
+        }
+
+        .card-title {
+          font-size: 1.1rem;
+        }
+
+        .card-image-wrapper {
+          height: 180px;
+        }
+
+        .navbar-item {
+          padding: 0.75rem 0.75rem;
+        }
+
+        footer {
+          padding: 30px 10px;
+        }
+
+        .footer-links {
+          gap: 10px;
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Container Padding Adjustments */
+      @media screen and (max-width: 768px) {
+        .container {
+          padding: 0 15px;
+        }
+      }
+
+      /* Navbar Responsiveness */
+      @media screen and (max-width: 768px) {
+        .navbar-item {
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+ 
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+      <div class="navbar-brand">
+        <a class="navbar-item" href="#home">
+          <i class="fas fa-brain"></i>&nbsp;<strong>Cognifyz</strong>
+        </a>
+
+        <a
+          role="button"
+          class="navbar-burger"
+          aria-label="menu"
+          aria-expanded="false"
+          data-target="navbarMenu"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div id="navbarMenu" class="navbar-menu">
+        <div class="navbar-end">
+          <a class="navbar-item" href="#home">
+            <span><i class="fas fa-home"></i>&nbsp;Home</span>
+          </a>
+          <a class="navbar-item" href="#features">
+            <span><i class="fas fa-star"></i>&nbsp;Features</span>
+          </a>
+          <a class="navbar-item" href="#products">
+            <span><i class="fas fa-box"></i>&nbsp;Products</span>
+          </a>
+          <a class="navbar-item" href="#about">
+            <span><i class="fas fa-info-circle"></i>&nbsp;About</span>
+          </a>
+          <a class="navbar-item" href="#contact">
+            <span><i class="fas fa-envelope"></i>&nbsp;Contact</span>
+          </a>
+          <div class="navbar-item">
+            <div class="buttons">
+              <a
+                class="button is-primary"
+                style="
+                  background: linear-gradient(90deg, #667eea, #764ba2);
+                  color: white;
+                  border: none;
+                "
+              >
+                <span>Sign up</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+ 
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1><i class="fas fa-sparkles"></i> Where Data Meets Intelligence</h1>
+        <p>
+          Transform your business with advanced analytics and AI-powered
+          insights. Cognifyz empowers data-driven decision making.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-hero btn-primary-custom">
+            <i class="fas fa-play-circle"></i>&nbsp;Get Started
+          </button>
+          <button class="btn-hero btn-secondary-custom">
+            <i class="fas fa-arrow-right"></i>&nbsp;Learn More
+          </button>
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="features-section" id="features">
+      <div class="container">
+        <h2 class="section-title">Why Choose Cognifyz?</h2>
+        <div class="columns is-multiline">
+          <div
+            class="column is-full-mobile is-half-tablet is-one-quarter-desktop"
+          >
+            <div class="feature-box">
+              <div class="feature-icon">
+                <i class="fas fa-rocket"></i>
+              </div>
+              <h3 class="feature-title">Lightning Fast</h3>
+              <p class="feature-text">
+                Process millions of data points in seconds with our optimized
+                infrastructure.
+              </p>
+            </div>
+          </div>
+          <div
+            class="column is-full-mobile is-half-tablet is-one-quarter-desktop"
+          >
+            <div class="feature-box">
+              <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h3 class="feature-title">Secure</h3>
+              <p class="feature-text">
+                Enterprise-grade security with end-to-end encryption for your
+                data.
+              </p>
+            </div>
+          </div>
+          <div
+            class="column is-full-mobile is-half-tablet is-one-quarter-desktop"
+          >
+            <div class="feature-box">
+              <div class="feature-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <h3 class="feature-title">Real-time Analytics</h3>
+              <p class="feature-text">
+                Get instant insights with live data visualization and reporting.
+              </p>
+            </div>
+          </div>
+          <div
+            class="column is-full-mobile is-half-tablet is-one-quarter-desktop"
+          >
+            <div class="feature-box">
+              <div class="feature-icon">
+                <i class="fas fa-headset"></i>
+              </div>
+              <h3 class="feature-title">24/7 Support</h3>
+              <p class="feature-text">
+                Our dedicated team is always available to assist you.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="cards-section" id="products">
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <div class="columns is-multiline">
+     
+          <div
+            class="column is-full-mobile is-half-tablet is-one-third-desktop"
+          >
+            <div class="card-item">
+              <div class="card-image-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop"
+                  alt="Data Analytics"
+                />
+                <span class="card-badge"
+                  ><i class="fas fa-fire"></i> Popular</span
+                >
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">Data Analytics</h3>
+                <p class="card-description">
+                  Comprehensive data analysis tools to uncover hidden patterns
+                  and trends in your business metrics.
+                </p>
+                <div class="card-meta">
+                  <span class="card-rating">
+                    <i class="fas fa-star"></i> 4.8/5
+                  </span>
+                  <a href="#" class="card-link"
+                    >Learn More <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        
+          <div
+            class="column is-full-mobile is-half-tablet is-one-third-desktop"
+          >
+            <div class="card-item">
+              <div class="card-image-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=300&fit=crop"
+                  alt="Machine Learning"
+                />
+                <span class="card-badge"><i class="fas fa-bolt"></i> New</span>
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">Machine Learning</h3>
+                <p class="card-description">
+                  Leverage AI algorithms to automate processes and make smarter
+                  predictions for better outcomes.
+                </p>
+                <div class="card-meta">
+                  <span class="card-rating">
+                    <i class="fas fa-star"></i> 4.9/5
+                  </span>
+                  <a href="#" class="card-link"
+                    >Learn More <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="column is-full-mobile is-half-tablet is-one-third-desktop"
+          >
+            <div class="card-item">
+              <div class="card-image-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop"
+                  alt="Consulting"
+                />
+                <span class="card-badge"
+                  ><i class="fas fa-user-tie"></i> Expert</span
+                >
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">Expert Consulting</h3>
+                <p class="card-description">
+                  Get personalized guidance from our data science experts to
+                  maximize your ROI.
+                </p>
+                <div class="card-meta">
+                  <span class="card-rating">
+                    <i class="fas fa-star"></i> 4.9/5
+                  </span>
+                  <a href="#" class="card-link"
+                    >Learn More <i class="fas fa-arrow-right"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-links">
+          <a href="#about">About Us</a>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#terms">Terms of Service</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <p>
+          <strong>© 2026 Cognifyz Technologies</strong> - Where Data Meets
+          Intelligence
+        </p>
+        <p>
+          <i class="fas fa-map-marker-alt"></i>&nbsp;Remote-First
+          Company&nbsp;|&nbsp;
+          <i class="fas fa-envelope"></i>&nbsp;info@cognifyz.com&nbsp;|&nbsp;
+          <i class="fas fa-phone"></i>&nbsp;+1 (800) 123-4567
+        </p>
+        <p style="margin-top: 15px; font-size: 0.9rem">
+          Follow us:
+          <a href="#" style="margin-left: 10px"
+            ><i class="fab fa-facebook"></i
+          ></a>
+          <a href="#" style="margin-left: 10px"
+            ><i class="fab fa-twitter"></i
+          ></a>
+          <a href="#" style="margin-left: 10px"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a href="#" style="margin-left: 10px"
+            ><i class="fab fa-github"></i
+          ></a>
+        </p>
+      </div>
+    </footer>
+
+   
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const $navbarBurgers = Array.prototype.slice.call(
+          document.querySelectorAll(".navbar-burger"),
+          0,
+        );
+
+        $navbarBurgers.forEach((el) => {
+          el.addEventListener("click", () => {
+            const target = el.dataset.target;
+            const $target = document.getElementById(target);
+            el.classList.toggle("is-active");
+            $target.classList.toggle("is-active");
+          });
+        });
+
+        
+        const navbarItems = document.querySelectorAll(
+          ".navbar-menu .navbar-item",
+        );
+        navbarItems.forEach((item) => {
+          item.addEventListener("click", () => {
+            const navbarBurger = document.querySelector(".navbar-burger");
+            const navbarMenu = document.querySelector(".navbar-menu");
+            navbarBurger.classList.remove("is-active");
+            navbarMenu.classList.remove("is-active");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
